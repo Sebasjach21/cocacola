@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <title>La historia de Coca-Cola (página no oficial)</title>
   <meta name="description" content="Historia de Coca-Cola desde 1886 con anuncios, fotos y videos. Página no oficial.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
 </head>
@@ -23,13 +27,14 @@
     </nav>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" tabindex="-1">
     <div class="escenario" id="inicio">
       <canvas id="latas" aria-hidden="true"></canvas>
       <section class="magia">
         <div class="fijo">
-          <h1><span>Real</span> <span>Magic</span></h1>
+          <h1 translate="no"><span>Real</span> <span>Magic</span></h1>
           <p>Baja y mira cómo giran. Después, la historia desde 1886.</p>
+          <button type="button" id="pausa">Pausar animación</button>
         </div>
       </section>
       <section class="vuelo">
@@ -43,7 +48,7 @@
         <h2 id="titulo-elige">Encuentra tu Coca</h2>
         <div class="carrusel">
           <button type="button" id="anterior" aria-label="Versión anterior">‹</button>
-          <img id="respaldo" src="media/botella.jpg" alt="Coca-Cola Original">
+          <img id="respaldo" src="media/botella.jpg" alt="Coca-Cola Original" width="1280" height="2270">
           <button type="button" id="siguiente" aria-label="Versión siguiente">›</button>
         </div>
         <div aria-live="polite">
@@ -59,7 +64,7 @@
 
     <section class="capitulos" id="origen">
       <article>
-        <figure><img src="media/anuncio-1900.jpg" alt="Anuncio de hacia 1900: una mujer con sombrero de plumas sostiene un vaso de Coca-Cola junto a un letrero de cinco centavos"></figure>
+        <figure><img src="media/anuncio-1900.jpg" alt="Anuncio de hacia 1900: una mujer con sombrero de plumas sostiene un vaso de Coca-Cola junto a un letrero de cinco centavos" width="1280" height="1752"></figure>
         <div>
           <h2>Un jarabe de farmacia</h2>
           <p>El 8 de mayo de 1886, el farmacéutico John S. Pemberton llevó su jarabe a la farmacia Jacobs, en el centro de Atlanta. Mezclado con agua carbonatada se vendió a cinco centavos el vaso.</p>
@@ -68,7 +73,7 @@
         </div>
       </article>
       <article>
-        <figure><img src="media/botella.jpg" alt="Botella de vidrio de Coca-Cola con tapa y etiqueta rojas" loading="lazy"></figure>
+        <figure><img src="media/botella.jpg" alt="Botella de vidrio de Coca-Cola con tapa y etiqueta rojas" loading="lazy" width="1280" height="2270"></figure>
         <div>
           <h2>De la fuente de soda a la botella</h2>
           <p>En 1894, Joseph Biedenharn la embotelló en Vicksburg, Misisipi. En 1899, Benjamin Thomas y Joseph Whitehead obtuvieron los derechos para embotellarla a gran escala.</p>
@@ -76,7 +81,7 @@
         </div>
       </article>
       <article>
-        <figure><img src="media/anuncio-1924.png" alt="Anuncio de 1924: un policía sostiene un vaso con el texto Stop! Refresh yourself" loading="lazy"></figure>
+        <figure><img src="media/anuncio-1924.png" alt="Anuncio de 1924: un policía sostiene un vaso con el texto Stop! Refresh yourself" loading="lazy" width="1280" height="1451"></figure>
         <div>
           <h2>Una marca que vende momentos</h2>
           <p>Desde 1923, con Robert Woodruff al mando, la empresa se expandió con fuerza dentro y fuera de Estados Unidos. Este anuncio de 1924 invitaba a hacer una pausa para refrescarse.</p>
@@ -89,27 +94,27 @@
     <section class="historia" id="historia">
       <h2>Más de un siglo, año por año</h2>
       <ol class="linea">
-        <li><figure><div class="foto "><img src="media/pemberton.jpg" alt="Retrato de John S. Pemberton"></div><figcaption>John S. Pemberton</figcaption></figure><time>1886</time><p>Primera venta en la farmacia Jacobs.</p></li>
-        <li><figure><div class="foto llena"><img src="media/candler.jpg" alt="Asa G. Candler con sombrero de paja"></div><figcaption>Asa G. Candler, años después</figcaption></figure><time>1892</time><p>Nace The Coca-Cola Company.</p></li>
-        <li><figure><div class="foto llena"><img src="media/biedenharn.jpg" alt="Fachada del museo Biedenharn con un letrero de Coca-Cola"></div><figcaption>Museo Biedenharn, Vicksburg</figcaption></figure><time>1894</time><p>Primeras botellas, en Vicksburg.</p></li>
-        <li><figure><div class="foto "><img src="media/patente.jpg" alt="Dibujo de la patente de la botella"></div><figcaption>Dibujo de la patente</figcaption></figure><time>1915</time><p>Se diseña la botella contorneada.</p></li>
-        <li><figure><div class="foto "><img src="media/anuncio-1924.png" alt="Anuncio de 1924 con un policía y un vaso"></div><figcaption>Anuncio de 1924</figcaption></figure><time>1923</time><p>Robert Woodruff asume la presidencia.</p></li>
-        <li><figure><div class="foto llena"><img src="media/santa.jpg" alt="Figura de Santa Claus de Coca-Cola"></div><figcaption>Figura inspirada en esa imagen</figcaption></figure><time>1931</time><p>Primeros Santa Claus de Sundblom.</p></li>
-        <li><figure><div class="foto llena"><img src="media/camion.jpg" alt="Camión antiguo de reparto cargado de botellas"></div><figcaption>Camión de época (no es del anuncio)</figcaption></figure><time>1971</time><p>El anuncio “Hilltop” reúne a jóvenes de muchos países cantando en una colina.</p></li>
-        <li><figure><div class="foto "><img src="media/diet-1982.png" alt="Latas de Tab y Diet Coke"></div><figcaption>Lata de Diet Coke junto a Tab</figcaption></figure><time>1982</time><p>Llega Diet Coke, o Coca-Cola Light.</p></li>
-        <li><figure><div class="foto "><img src="media/newcoke.jpg" alt="Lata de New Coke"></div><figcaption>Lata de New Coke</figcaption></figure><time>1985</time><p>Se cambia la fórmula con “New Coke”. Las protestas hacen volver la original 79 días después.</p></li>
-        <li><figure><div class="foto "><img src="media/zero.png" alt="Botella de Coca-Cola Zero"></div><figcaption>Botella de Coca-Cola Zero</figcaption></figure><time>2005</time><p>Se lanza Coca-Cola Zero.</p></li>
+        <li><figure><div class="foto "><img src="media/pemberton.jpg" alt="Retrato de John S. Pemberton" width="485" height="600"></div><figcaption>John S. Pemberton</figcaption></figure><time>1886</time><p>Primera venta en la farmacia Jacobs.</p></li>
+        <li><figure><div class="foto llena"><img src="media/candler.jpg" alt="Asa G. Candler con sombrero de paja" width="960" height="743"></div><figcaption>Asa G. Candler, años después</figcaption></figure><time>1892</time><p>Nace The Coca-Cola Company.</p></li>
+        <li><figure><div class="foto llena"><img src="media/biedenharn.jpg" alt="Fachada del museo Biedenharn con un letrero de Coca-Cola" width="960" height="638"></div><figcaption>Museo Biedenharn, Vicksburg</figcaption></figure><time>1894</time><p>Primeras botellas, en Vicksburg.</p></li>
+        <li><figure><div class="foto "><img src="media/patente.jpg" alt="Dibujo de la patente de la botella" width="358" height="577"></div><figcaption>Dibujo de la patente</figcaption></figure><time>1915</time><p>Se diseña la botella contorneada.</p></li>
+        <li><figure><div class="foto "><img src="media/anuncio-1924.png" alt="Anuncio de 1924 con un policía y un vaso" width="1280" height="1451"></div><figcaption>Anuncio de 1924</figcaption></figure><time>1923</time><p>Robert Woodruff asume la presidencia.</p></li>
+        <li><figure><div class="foto llena"><img src="media/santa.jpg" alt="Figura de Santa Claus de Coca-Cola" width="960" height="1424"></div><figcaption>Figura inspirada en esa imagen</figcaption></figure><time>1931</time><p>Primeros Santa Claus de Sundblom.</p></li>
+        <li><figure><div class="foto llena"><img src="media/camion.jpg" alt="Camión antiguo de reparto cargado de botellas" width="1280" height="879"></div><figcaption>Camión de época (no es del anuncio)</figcaption></figure><time>1971</time><p>El anuncio “Hilltop” reúne a jóvenes de muchos países cantando en una colina.</p></li>
+        <li><figure><div class="foto "><img src="media/diet-1982.png" alt="Latas de Tab y Diet Coke" width="460" height="440"></div><figcaption>Lata de Diet Coke junto a Tab</figcaption></figure><time>1982</time><p>Llega Diet Coke, o Coca-Cola Light.</p></li>
+        <li><figure><div class="foto "><img src="media/newcoke.jpg" alt="Lata de New Coke" width="158" height="307"></div><figcaption>Lata de New Coke</figcaption></figure><time>1985</time><p>Se cambia la fórmula con “New Coke”. Las protestas hacen volver la original 79 días después.</p></li>
+        <li><figure><div class="foto "><img src="media/zero.png" alt="Botella de Coca-Cola Zero" width="561" height="1888"></div><figcaption>Botella de Coca-Cola Zero</figcaption></figure><time>2005</time><p>Se lanza Coca-Cola Zero.</p></li>
       </ol>
     </section>
 
     <section class="galeria" id="galeria">
       <h2>En la calle</h2>
       <figure>
-        <div><img src="media/letrero.jpg" alt="Mural antiguo de Coca-Cola con un niño de pelo blanco y una botella, en Cedarville, California" loading="lazy"></div>
+        <div><img src="media/letrero.jpg" alt="Mural antiguo de Coca-Cola con un niño de pelo blanco y una botella, en Cedarville, California" loading="lazy" width="1280" height="774"></div>
         <figcaption>Mural pintado en Cedarville, California.</figcaption>
       </figure>
       <figure>
-        <div><img src="media/camion.jpg" alt="Camión de reparto antiguo, amarillo con ruedas rojas, cargado de botellas" loading="lazy"></div>
+        <div><img src="media/camion.jpg" alt="Camión de reparto antiguo, amarillo con ruedas rojas, cargado de botellas" loading="lazy" width="1280" height="879"></div>
         <figcaption>Camión de reparto de época en el museo Biedenharn, Monroe, Luisiana.</figcaption>
       </figure>
     </section>

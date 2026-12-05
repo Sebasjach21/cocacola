@@ -101,3 +101,30 @@ footer ul { margin: .5rem 0 1.5rem 1.2rem; }
   .barra a { font-size: .78rem; }
   .elige { padding-top: 7rem; }
 }
+
+/* Detalles: texto, pulsación y preferencias del sistema */
+img { height: auto; }
+html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+h2, h3, .frase p { text-wrap: balance; }
+h2, .frase p { letter-spacing: -.01em; }
+.magia h1 { letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+a, button { touch-action: manipulation; }
+.barra a { transition: opacity .15s ease-out; }
+.boton, .carrusel button, #pausa { transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .16s ease, color .16s ease; }
+.boton:active, .carrusel button:active, #pausa:active { transform: scale(.96); }
+.elige { touch-action: pan-y; user-select: none; }
+#pausa { display: none; margin-top: 1rem; font: 600 .85rem Figtree, sans-serif; padding: .5rem 1rem; border-radius: 99px; border: 1px solid currentColor; background: rgb(255 255 255 / .7); color: #1d1d1f; cursor: pointer; }
+.con3d #pausa { display: block; }
+.animada .linea { will-change: transform; }
+@media (hover: hover) and (pointer: fine) {
+  .barra a:hover { opacity: .65; }
+  .boton:hover { background: #1d1d1f; color: #fff; }
+  #pausa:hover { background: #1d1d1f; color: #fff; }
+}
+@media (hover: none) { .carrusel button:hover { background: transparent; color: #fff; } }
+@media (prefers-reduced-transparency: reduce) { .barra { background: #000; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #pausa { display: none !important; }
+  .boton:active, .carrusel button:active { transform: none; }
+}
