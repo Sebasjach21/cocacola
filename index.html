@@ -14,6 +14,7 @@
   <header class="barra">
     <a class="marca" href="#inicio"><img src="media/logo.svg" alt="Coca-Cola, ir al inicio" width="110" height="36"></a>
     <nav aria-label="Secciones">
+      <a href="#sabores">Latas</a>
       <a href="#origen">Origen</a>
       <a href="#historia">Cronología</a>
       <a href="#galeria">Galería</a>
@@ -23,17 +24,34 @@
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="hero-texto">
-        <h1><img src="media/logo.svg" alt="Coca-Cola" width="512" height="167"></h1>
-        <p>Empezó como un jarabe en una farmacia de Atlanta, en 1886. Esta es su historia.</p>
-        <a class="boton" href="#origen">Ver la historia</a>
-      </div>
-      <div class="hero-video">
-        <video class="auto" muted loop playsinline preload="auto" poster="media/botella-girando-portada.jpg" src="media/botella-girando.webm" aria-label="Botella de vidrio de Coca-Cola girando"></video>
-        <button type="button" class="pausa">Reproducir</button>
-      </div>
-    </section>
+    <div class="escenario" id="inicio">
+      <canvas id="latas" aria-hidden="true"></canvas>
+      <section class="magia">
+        <div class="fijo">
+          <h1><span>Real</span> <span>Magic</span></h1>
+          <p>Baja y mira cómo giran. Después, la historia desde 1886.</p>
+        </div>
+      </section>
+      <section class="vuelo">
+        <div>
+          <h2>Destapa el momento</h2>
+          <p>Una lata fría, burbujas y más de un siglo de historia detrás.</p>
+          <a class="boton" href="#origen">Ver la historia</a>
+        </div>
+      </section>
+      <section class="elige" id="sabores" aria-labelledby="titulo-elige">
+        <h2 id="titulo-elige">Encuentra tu Coca</h2>
+        <div class="carrusel">
+          <button type="button" id="anterior" aria-label="Versión anterior">‹</button>
+          <img id="respaldo" src="media/botella.jpg" alt="Coca-Cola Original">
+          <button type="button" id="siguiente" aria-label="Versión siguiente">›</button>
+        </div>
+        <div aria-live="polite">
+          <h3 id="nombre">Original</h3>
+          <p id="descripcion">La receta clásica, con azúcar y cafeína.</p>
+        </div>
+      </section>
+    </div>
 
     <section class="frase">
       <p>El primer año se servían cerca de nueve vasos al día. El comienzo fue así de pequeño.</p>
@@ -102,27 +120,12 @@
       <video controls playsinline preload="none" poster="media/anuncio-1953-portada.jpg" src="media/anuncio-1953.webm" aria-label="Anuncio animado de Coca-Cola de 1953"></video>
     </section>
 
-    <section class="sabores" id="sabores">
-      <h2>Elige tu versión</h2>
-      <div class="vitrina">
-        <img class="producto activo" data-version="Original" src="media/botella.jpg" alt="Botella de Coca-Cola Original">
-        <img class="producto" data-version="Zero" src="media/zero.png" alt="Botella de Coca-Cola Zero">
-        <img class="producto" data-version="Light" src="media/light.jpg" alt="Lata de Diet Coke, la versión Light">
-      </div>
-      <div class="opciones" role="group" aria-label="Versiones">
-        <button type="button" aria-pressed="true" data-color="#e4002b" data-texto="La receta clásica, con azúcar y cafeína.">Original</button>
-        <button type="button" aria-pressed="false" data-color="#000000" data-texto="Sin azúcar, con un sabor cercano al de la original.">Zero</button>
-        <button type="button" aria-pressed="false" data-color="#5c6269" data-texto="Sin azúcar y con su propio sabor, más ligero.">Light</button>
-      </div>
-      <p id="descripcion" aria-live="polite">La receta clásica, con azúcar y cafeína.</p>
-    </section>
   </main>
 
   <footer id="creditos">
     <h2>Créditos</h2>
     <p>Archivos de Wikimedia Commons, en versiones reducidas:</p>
     <ul>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Rotation_einer_Coca-Cola-Flasche_mit_weihnachtlicher_Botschaft_20250129_C1114FIX.webm">Botella girando</a>, PantheraLeo1359531, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (recomprimido y recortado en pantalla)</li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Cocacola-5cents-1900_edit1.jpg">Anuncio de hacia 1900</a>, dominio público</li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Coca-Cola_ad_1924-04.png">Anuncio de 1924</a>, dominio público</li>
       <li><a href="https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_(Germany).jpg">Foto de la botella</a>, Ralf Roletschek, indicada como dominio público</li>
@@ -145,5 +148,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+  <script type="module" src="latas.js"></script>
 </body>
 </html>
