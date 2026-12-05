@@ -14,7 +14,10 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let actual = 0;
 let alCambiar = () => {};
 
+let sentido = 1;
 function mostrar(indice) {
+  // La lata gira hacia el lado que se pidió
+  sentido = indice < actual ? -1 : 1;
   actual = (indice + VERSIONES.length) % VERSIONES.length;
   const v = VERSIONES[actual];
   selector.style.backgroundColor = v.fondo;
@@ -27,6 +30,19 @@ function mostrar(indice) {
 }
 document.getElementById('anterior').addEventListener('click', () => mostrar(actual - 1));
 document.getElementById('siguiente').addEventListener('click', () => mostrar(actual + 1));
+selector.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') mostrar(actual - 1);
+  if (e.key === 'ArrowRight') mostrar(actual + 1);
+});
+// Deslizar con el dedo también cambia de lata
+let inicio = null;
+selector.addEventListener('pointerdown', (e) => { inicio = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY]; });
+selector.addEventListener('pointerup', (e) => {
+  if (!inicio) return;
+  const dx = e.clientX - inicio[0];
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - inicio[1])) mostrar(actual + (dx < 0 ? 1 : -1));
+  inicio = null;
+});
 
 async function iniciar() {
   const THREE = await import('three');
@@ -35,6 +51,8 @@ async function iniciar() {
   const logo = new Image();
   logo.src = 'media/logo.svg';
   await logo.decode();
+  // Sin esto la etiqueta puede dibujarse antes de que llegue la fuente
+  await document.fonts.load('600 34px Figtree').catch(() => {});
 
   const lienzo = document.getElementById('latas');
   const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true });
@@ -43,7 +61,9 @@ async function iniciar() {
   const escena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
   camara.position.z = 12;
-  escena.environment = new THREE.PMREMGenerator(render).fromScene(new RoomEnvironment(), 0.04).texture;
+  const pmrem = new THREE.PMREMGenerator(render);
+  escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
   const luz = new THREE.DirectionalLight(0xffffff, 1.2);
   luz.position.set(3, 4, 6);
   escena.add(luz);
@@ -51,17 +71,18 @@ async function iniciar() {
   // Etiqueta dibujada en un lienzo: logo al frente y atrás, y gotas de frío
   function etiqueta(v) {
     const c = document.createElement('canvas');
-    c.width = 1024; c.height = 520;
+    c.width = 2048; c.height = 1040; // doble resolución para que el logo se vea nítido
     const g = c.getContext('2d');
+    g.scale(2, 2);
     g.fillStyle = v.lata;
     g.fillRect(0, 0, 1024, 520);
     const tinte = document.createElement('canvas');
-    tinte.width = 340; tinte.height = 111;
+    tinte.width = 680; tinte.height = 222;
     const t = tinte.getContext('2d');
-    t.drawImage(logo, 0, 0, 340, 111);
+    t.drawImage(logo, 0, 0, 680, 222);
     t.globalCompositeOperation = 'source-in';
     t.fillStyle = v.tinta;
-    t.fillRect(0, 0, 340, 111);
+    t.fillRect(0, 0, 680, 222);
     // Cinta ondulada y sombreado cerca de los bordes
     g.beginPath();
     g.moveTo(0, 415);
@@ -80,15 +101,15 @@ async function iniciar() {
     g.fillStyle = sombra;
     g.fillRect(0, 0, 1024, 520);
     for (const x of [256, 768]) {
-      g.drawImage(tinte, x - 170, 170);
+      g.drawImage(tinte, x - 170, 170, 340, 111);
       g.fillStyle = v.tinta;
-      g.font = '800 34px Figtree, sans-serif';
+      g.font = '600 34px Figtree, sans-serif';
       g.textAlign = 'center';
       g.fillText(v.franja, x, 350);
     }
     const textura = new THREE.CanvasTexture(c);
     textura.colorSpace = THREE.SRGBColorSpace;
-    textura.anisotropy = 8;
+    textura.anisotropy = render.capabilities.getMaxAnisotropy();
     return textura;
   }
   const etiquetas = VERSIONES.map(etiqueta);
@@ -99,6 +120,9 @@ async function iniciar() {
   const tapa = perfil([[0.75, 1.2], [0.71, 1.3], [0.63, 1.4], [0.65, 1.45], [0.6, 1.45], [0.57, 1.4], [0, 1.4]]);
   const base = perfil([[0, -1.32], [0.45, -1.36], [0.6, -1.44], [0.67, -1.37], [0.75, -1.2]]);
   const anilla = new THREE.TorusGeometry(0.14, 0.035, 10, 32);
+  const borde = new THREE.TorusGeometry(0.625, 0.028, 12, 96); // reborde de la tapa
+  const union = new THREE.TorusGeometry(0.748, 0.012, 8, 96); // costura entre etiqueta y metal
+  const remache = new THREE.CylinderGeometry(0.06, 0.06, 0.04, 24);
 
   // Gotas de condensación pegadas a la lata
   let semilla = 7;
@@ -126,6 +150,15 @@ async function iniciar() {
     const aro = new THREE.Mesh(anilla, aluminio);
     aro.rotation.x = Math.PI / 2;
     aro.position.set(0, 1.42, 0.18);
+    for (const [forma, y] of [[borde, 1.45], [union, 1.2], [union, -1.2]]) {
+      const arito = new THREE.Mesh(forma, aluminio);
+      arito.rotation.x = Math.PI / 2;
+      arito.position.y = y;
+      giro.add(arito);
+    }
+    const centro = new THREE.Mesh(remache, aluminio);
+    centro.position.y = 1.41;
+    giro.add(centro);
     giro.add(lado, new THREE.Mesh(tapa, aluminio), new THREE.Mesh(base, aluminio), aro, gotas.clone());
     grupo.add(giro);
     escena.add(grupo);
@@ -179,26 +212,36 @@ async function iniciar() {
   const mezcla = THREE.MathUtils.lerp;
   let giroExtra = 0, giroMeta = 0, mostrada = 0;
   alCambiar = () => {
-    giroMeta += Math.PI * 2;
+    giroMeta += sentido * Math.PI * 2;
     if (quieto) { giroExtra = giroMeta; pintar(0); }
   };
 
-  let p = 0, entra = 0, elige = 0, antes = 0;
+  let p = 0, entra = 0, elige = 0, antes = 0, tiempo = 0, pausado = false;
+  const pausa = document.getElementById('pausa');
+  pausa.addEventListener('click', () => {
+    pausado = !pausado;
+    pausa.textContent = pausado ? 'Reanudar animación' : 'Pausar animación';
+  });
   function pintar(ms) {
     // Cada valor persigue al scroll con inercia, igual en cualquier pantalla
     const dt = Math.min(0.05, Math.max(0, (ms - antes) / 1000));
     antes = ms;
     const k = quieto ? 1 : 1 - Math.exp(-dt * 3.5);
-    const seg = quieto ? 0 : ms / 1000;
+    if (!quieto && !pausado) tiempo += dt;
+    const seg = tiempo;
     const alto = lienzo.clientHeight;
     const rp = portada.getBoundingClientRect();
-    p += (limitar(-rp.top / (rp.height - alto)) - p) * k;
-    entra += (suave(limitar((alto - vuelo.getBoundingClientRect().top) / alto)) - entra) * k;
-    elige += (suave(limitar((alto - selector.getBoundingClientRect().top) / alto)) - elige) * k;
+    const rv = vuelo.getBoundingClientRect().top;
+    const re = selector.getBoundingClientRect().top;
+    // Con movimiento reducido la lata no vuela: aparece ya colocada en cada sección
+    const avance = (arriba) => quieto ? Number(arriba < alto / 2) : suave(limitar((alto - arriba) / alto));
+    p += ((quieto ? 0 : limitar(-rp.top / (rp.height - alto))) - p) * k;
+    entra += (avance(rv) - entra) * k;
+    elige += (avance(re) - elige) * k;
     const tam = angosto ? 0.62 : 1;
 
     giroExtra += (giroMeta - giroExtra) * (1 - Math.exp(-dt * 4));
-    if (giroMeta - giroExtra < Math.PI && mostrada !== actual) {
+    if (Math.abs(giroMeta - giroExtra) < Math.PI && mostrada !== actual) {
       mostrada = actual;
       protagonista.pintura.map = etiquetas[actual];
     }
